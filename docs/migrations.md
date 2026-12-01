@@ -13,6 +13,15 @@ description: "Generate, structure, run, roll back, refresh and squash migrations
 {:toc}
 </details>
 
+## Scheduling with vigilo
+
+[vigilo](https://github.com/LouisRiverstone/vigilo) is the scheduler of the same family. Its `vigilo/migro` module keeps the scheduler's locks in your database and schedules two checks:
+
+```go
+vigilomigro.PruneModels(schedule, db).Daily().OnOneServer()
+vigilomigro.PendingMigrations(schedule, migrator, alert).EveryFiveMinutes() // alert(ctx, names) gets the migrations not yet applied
+```
+
 ## Introduction
 
 Migrations are like version control for your database: your team defines the schema in code and shares it. If you have ever told a teammate to add a column by hand after pulling your changes, migrations solve that problem. The tables themselves are described with the [schema builder](schema-builder.md), which writes the right SQL for each database.

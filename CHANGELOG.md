@@ -4,6 +4,11 @@ All notable changes are listed here. The project is pre-1.0: minor versions may 
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-01
+
+### Added
+- Docs: scheduling `model:prune` and a pending-migrations check with vigilo.
+
 ## [0.2.0] - 2026-11-17
 
 ### Added

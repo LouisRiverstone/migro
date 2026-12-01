@@ -573,7 +573,7 @@ func (Session) Prunable(q *orm.Query[Session]) *orm.Query[Session] {
 func (s *Session) Pruning(ctx context.Context) error { return storage.Delete(ctx, s.FilePath) }
 ```
 
-Register the model, then run the command daily from cron, a Kubernetes CronJob or a ticker:
+Register the model, then run the command daily from cron, a Kubernetes CronJob, a ticker, or [vigilo](https://github.com/LouisRiverstone/vigilo) (`vigilomigro.PruneModels(schedule, db).Daily().OnOneServer()`):
 
 ```go
 orm.RegisterPrunable[Session]("sessions")
